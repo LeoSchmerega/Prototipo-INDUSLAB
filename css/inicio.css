@@ -1,0 +1,44 @@
+/* =========================================================
+   INDUSLAB – PÁGINA INICIAL DO PROTÓTIPO (index.html) · usa base.css
+   ========================================================= */
+.h3-home { max-width: 1040px; margin: 0 auto; padding: 64px 24px 96px; }
+
+.h3-home__head { margin-bottom: 36px; }
+.h3-home__title { margin: 0 0 10px; font-size: 36px; color: var(--c-700); }
+.h3-home__lead { margin: 0; max-width: 640px; font-size: 16px; line-height: 1.6; color: var(--c-muted); }
+
+.h3-home__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.h3-home__card {
+  display: flex; flex-direction: column;
+  padding: 32px; background: #ffffff; border: 1px solid var(--c-border); border-radius: 24px;
+  transition: box-shadow .2s, border-color .2s;
+}
+.h3-home__card:hover { border-color: var(--c-300); box-shadow: 0 16px 40px rgba(22, 38, 77, .10); }
+
+.h3-home__ico {
+  display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 18px;
+  border-radius: 16px; background: var(--c-100); color: var(--c-600);
+}
+.h3-home__ico svg { width: 26px; height: 26px; }
+
+.h3-home__card h2 { margin: 0 0 8px; font-size: 22px; color: var(--c-700); }
+.h3-home__card > p { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--c-muted); }
+
+.h3-home__list { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 8px; }
+.h3-home__list li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--c-text); }
+.h3-home__list li span {
+  flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--c-50); border: 1px solid var(--c-200); color: var(--c-600); font-size: 12px; font-weight: bold;
+}
+
+.h3-home__card .h3-cart__cta { align-self: flex-start; margin-top: auto; height: 48px; padding: 0 24px; border-radius: 999px; }
+
+.h3-home__note { margin: 28px 0 0; font-size: 13px; color: var(--c-note); text-align: center; }
+
+@media (max-width: 760px) {
+  .h3-home { padding: 40px 16px 64px; }
+  .h3-home__title { font-size: 28px; }
+  .h3-home__grid { grid-template-columns: 1fr; }
+  .h3-home__card { padding: 24px; }
+}

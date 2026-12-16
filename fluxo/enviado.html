@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotação enviada | Induslab</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/enviado.css">
+</head>
+<body class="h3-page">
+
+<!-- Barra do protótipo · fluxo 4 de 4 -->
+<div class="h3-proto">
+  <div class="h3-proto__left">
+    <a href="../index.html" class="h3-proto__home" aria-label="Início do protótipo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>
+    </a>
+    <span class="h3-proto__label">Fluxo de cotação <b>4 de 4</b></span>
+  </div>
+  <nav class="h3-proto__nav" aria-label="Telas do fluxo">
+    <a href="../formularios/cotacao.html?fluxo" class="h3-proto__btn h3-proto__btn--ghost">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>Anterior</span>
+    </a>
+    <a href="../index.html" class="h3-proto__btn">
+      <span>Concluir</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </a>
+  </nav>
+</div>
+
+<!-- Header simplificado do site (só para contexto) -->
+<header class="h3-site">
+  <div class="h3-site__bar">
+    <div class="h3-container">Solicite sua cotação · Atendimento 0800 444 0009</div>
+  </div>
+  <div class="h3-container h3-site__main">
+    <a href="carrinho.html" class="h3-site__logo">induslab</a>
+
+    <div class="h3-site__search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <span>Digite sua busca</span>
+    </div>
+
+    <nav class="h3-site__icons" aria-label="Atalhos">
+      <a href="#" class="h3-site__icon" aria-label="Minha conta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </a>
+      <a href="#" class="h3-site__icon" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>
+      </a>
+      <a href="carrinho.html" class="h3-site__icon" aria-label="Minha cotação">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l3 3v13H5V4h3zM9 11h6M9 15h4"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="h3-done">
+  <div class="h3-done__wrap">
+
+    <nav class="h3-qp__crumbs" aria-label="Você está em">
+      <a href="#">Início</a><span>/</span>Cotação enviada
+    </nav>
+
+    <ol class="h3-qp__steps" aria-label="Etapas da cotação">
+      <li class="is-done"><a href="cotacao.html"><span>✓</span> Itens</a></li>
+      <li class="is-done"><a href="../formularios/cotacao.html?fluxo"><span>✓</span> Seus dados</a></li>
+      <li class="is-active"><span>3</span> Envio ao comercial</li>
+    </ol>
+
+    <!-- Confirmação -->
+    <section class="h3-done__hero">
+      <span class="h3-done__ok" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </span>
+      <p class="h3-kicker">Cotação enviada</p>
+      <h1 class="h3-done__title">Recebemos seu pedido de cotação</h1>
+      <p class="h3-done__text">
+        Cotação <strong>nº 000123</strong> enviada ao comercial. A proposta será enviada para
+        <strong>cliente@exemplo.com.br</strong>.
+      </p>
+    </section>
+
+    <div class="h3-done__grid">
+      <!-- Itens -->
+      <section class="h3-done__box">
+        <h2 class="h3-done__h2">Itens enviados <span>2 produtos · 3 unidades</span></h2>
+        <ul class="h3-done__items">
+          <li>
+            <img src="../img/leitor-microplacas-victor-kira.png" alt="">
+            <div><strong>Leitor de Microplacas VICTOR Kira</strong><small>SKU IN10000000</small></div>
+            <b>1 un.</b>
+          </li>
+          <li>
+            <img src="../img/microscopio-panthera-e2-moticam-bti10.jpg" alt="">
+            <div><strong>Microscópio Panthera E2 com Moticam BTI10</strong><small>SKU C2+BMH4000X</small></div>
+            <b>2 un.</b>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Dados -->
+      <section class="h3-done__box">
+        <h2 class="h3-done__h2">Dados enviados</h2>
+        <dl class="h3-done__data">
+          <div><dt>Comprador</dt><dd>Cliente Exemplo · CNPJ 00.000.000/0001-00</dd></div>
+          <div><dt>Pagamento</dt><dd>Recurso próprio ou da empresa</dd></div>
+          <div><dt>Entrega</dt><dd>Londrina (PR) · recebe: Fulano</dd></div>
+          <div><dt>Nota fiscal</dt><dd>financeiro@exemplo.com.br</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <!-- Próximos passos -->
+    <section class="h3-done__box">
+      <h2 class="h3-done__h2">E agora?</h2>
+      <ol class="h3-done__next">
+        <li><span>1</span><div><strong>Análise do comercial</strong>Nossa equipe confere os itens e as condições.</div></li>
+        <li><span>2</span><div><strong>Proposta por e-mail</strong>Você recebe preço, prazo e condições de pagamento.</div></li>
+        <li><span>3</span><div><strong>Aprovação</strong>É só responder a proposta ou falar com o comercial.</div></li>
+      </ol>
+    </section>
+
+    <div class="h3-done__actions">
+      <a href="carrinho.html" class="h3-done__btn h3-done__btn--primary">Voltar à loja</a>
+      <a href="#" class="h3-done__btn h3-done__btn--ghost">Ver minhas cotações</a>
+    </div>
+    <p class="h3-done__help">Dúvidas? <a href="#">Fale no WhatsApp</a> ou ligue <strong>0800 444 0009</strong></p>
+
+  </div>
+</main>
+
+</body>
+</html>

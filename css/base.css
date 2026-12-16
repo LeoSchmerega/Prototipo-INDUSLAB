@@ -1,0 +1,190 @@
+/* =========================================================
+   INDUSLAB – PROTÓTIPO · BASE (usado em todas as páginas)
+   Cores, reset, barra do protótipo, header do site, etapas e botão principal.
+   Prefixo h3- (telas da loja) · if- (formulários, em formularios.css)
+   ========================================================= */
+
+/* ---------- Cores ---------- */
+:root {
+  --c-900: #16264D;
+  --c-700: #1F3466;
+  --c-600: #2F4A8B;   /* azul principal */
+  --c-300: #9FB3E0;
+  --c-200: #D6DEEF;
+  --c-100: #E8EDF7;
+  --c-50:  #F4F6FA;
+  --c-title: #1F2937;
+  --c-text:  #374151;
+  --c-muted: #6B7280;
+  --c-note:  #9CA3AF;
+  --c-border:#E3E6EC;
+  --c-wa:    #25D366;
+  --c-ok:    #11806A;
+  --c-err:   #C62828;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--c-text);
+  background: var(--c-50);
+}
+
+[hidden] { display: none !important; }
+
+/* Ícones de linha das telas h3- (os dos formulários têm estilo próprio) */
+:where(.h3-page, .h3-proto, .h3-site, .h3-qp__steps) svg {
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+.h3-container { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+
+.h3-kicker {
+  margin: 0 0 6px; font-size: 12px; font-weight: bold; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--c-600);
+}
+
+/* Mostra/esconde blocos conforme o modo (formularios/cotacao.html?fluxo) */
+html:not(.modo-fluxo) [data-so="fluxo"],
+html.modo-fluxo [data-so="form"] { display: none !important; }
+
+/* =========================================================
+   1. BARRA DO PROTÓTIPO (não vai para o site)
+   ========================================================= */
+.h3-proto {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px; padding: 8px 24px;
+  background: var(--c-900);
+}
+html:has(.h3-proto) { scroll-padding-top: 72px; }
+
+.h3-proto__left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.h3-proto__home {
+  display: grid; place-items: center; width: 36px; height: 36px; flex: none;
+  border-radius: 50%; color: var(--c-200); text-decoration: none;
+}
+.h3-proto__home:hover { background: rgba(255, 255, 255, .12); color: #ffffff; }
+.h3-proto__home svg { width: 18px; height: 18px; stroke-width: 2; }
+.h3-proto__label { font-size: 13px; font-weight: bold; color: var(--c-200); white-space: nowrap; }
+.h3-proto__label b { margin-left: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #ffffff; font-size: 12px; }
+
+.h3-proto__nav { display: flex; align-items: center; gap: 8px; }
+
+.h3-proto__btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 18px; border-radius: 999px;
+  background: #ffffff; color: var(--c-900); text-decoration: none;
+  font-size: 14px; font-weight: bold; white-space: nowrap;
+  transition: transform .2s ease, background .2s ease;
+}
+.h3-proto__btn svg { width: 18px; height: 18px; stroke-width: 2; }
+.h3-proto__btn:hover { transform: scale(1.04); background: var(--c-100); }
+.h3-proto__btn--ghost { background: transparent; color: #ffffff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); }
+.h3-proto__btn--ghost:hover { background: rgba(255, 255, 255, .12); }
+.h3-proto__btn.is-off { opacity: .35; pointer-events: none; }
+
+/* Abas (apresentação dos formulários) */
+.h3-proto__tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .1); }
+.h3-proto__tabs a {
+  padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: bold;
+  color: #ffffff; text-decoration: none; white-space: nowrap;
+}
+.h3-proto__tabs a:hover { background: rgba(255, 255, 255, .12); }
+.h3-proto__tabs a.is-active { background: #ffffff; color: var(--c-900); }
+
+/* =========================================================
+   2. HEADER SIMPLIFICADO DO SITE
+   ========================================================= */
+.h3-site { position: relative; z-index: 20; background: #ffffff; border-bottom: 1px solid var(--c-border); }
+.h3-site__bar { background: var(--c-600); color: #ffffff; font-size: 12px; padding: 7px 0; text-align: center; }
+
+.h3-site__main { display: flex; align-items: center; gap: 32px; height: 84px; }
+.h3-site__logo { font-size: 30px; font-weight: bold; color: var(--c-600); text-decoration: none; letter-spacing: -.5px; }
+.h3-site__search {
+  flex: 1; max-width: 560px; display: flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 18px; border: 1px solid var(--c-200); border-radius: 999px;
+  color: var(--c-muted); font-size: 14px; background: var(--c-50);
+}
+.h3-site__search svg { width: 18px; height: 18px; }
+
+.h3-site__icons { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.h3-site__icon {
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 50%; color: var(--c-title);
+}
+.h3-site__icon svg { width: 22px; height: 22px; }
+.h3-site__icon:hover,
+.h3-site__icon.is-active { background: var(--c-100); color: var(--c-600); }
+.h3-site__badge {
+  position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; background: var(--c-600); color: #ffffff;
+  font-size: 11px; font-weight: bold; line-height: 18px; text-align: center;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* =========================================================
+   3. CAMINHO DE NAVEGAÇÃO E ETAPAS (iguais em todas as telas)
+   ========================================================= */
+.h3-qp__crumbs { font-size: 13px; color: var(--c-muted); margin-bottom: 18px; }
+.h3-qp__crumbs a { color: var(--c-600); text-decoration: none; }
+.h3-qp__crumbs span { margin: 0 6px; color: var(--c-300); }
+
+.h3-qp__steps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 26px; padding: 0; }
+.h3-qp__steps li {
+  display: flex; align-items: center; gap: 8px; padding: 7px 16px 7px 7px; border-radius: 999px;
+  background: #ffffff; border: 1px solid var(--c-border); font-size: 13px; font-weight: bold; color: var(--c-muted);
+}
+.h3-qp__steps li span {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--c-100); color: var(--c-600); font-size: 12px;
+}
+.h3-qp__steps li.is-active { background: var(--c-600); border-color: var(--c-600); color: #ffffff; }
+.h3-qp__steps li.is-active span { background: #ffffff; }
+
+.h3-qp__steps li.is-done { padding: 0; border-color: var(--c-200); }
+.h3-qp__steps li.is-done a {
+  display: flex; align-items: center; gap: 8px; padding: 7px 16px 7px 7px;
+  border-radius: 999px; color: var(--c-600); text-decoration: none;
+}
+.h3-qp__steps li.is-done span { background: var(--c-ok); color: #ffffff; }
+.h3-qp__steps li.is-done a:hover { background: var(--c-100); }
+
+/* =========================================================
+   4. BOTÃO PRINCIPAL
+   ========================================================= */
+.h3-cart__cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 18px; border-radius: 14px;
+  background: var(--c-900); color: #ffffff; text-decoration: none;
+  font-size: 14px; font-weight: bold; white-space: nowrap;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.h3-cart__cta svg { width: 18px; height: 18px; }
+.h3-cart__cta:hover { transform: scale(1.04); background: var(--c-600); box-shadow: 0 8px 20px rgba(22, 38, 77, .18); }
+.h3-cart__cta--block { width: 100%; height: 48px; font-size: 15px; }
+.h3-cart__cta--block:hover { transform: scale(1.02); }
+
+/* =========================================================
+   5. RESPONSIVO
+   ========================================================= */
+@media (max-width: 680px) {
+  .h3-container { padding: 0 16px; }
+
+  .h3-proto { padding: 8px 12px; gap: 8px; }
+  .h3-proto__label { font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+  .h3-proto__label b { margin-left: 6px; }
+  .h3-proto__btn { height: 36px; padding: 0 12px; font-size: 13px; }
+  .h3-proto__btn span { display: none; }   /* fica só a seta */
+  .h3-proto__tabs a { padding: 7px 12px; font-size: 12px; }
+
+  .h3-site__main { gap: 12px; height: 68px; }
+  .h3-site__logo { font-size: 24px; }
+  .h3-site__search { display: none; }
+}
